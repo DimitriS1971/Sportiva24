@@ -92,7 +92,7 @@ export default function Footer() {
           <p className="text-sm text-gray-400 font-medium">
             © {currentYear} Sportiva24. Todos los derechos reservados.
           </p>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">
             <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sportiva24-open-cookie-settings'))} className="text-sm text-gray-400 transition-colors hover:text-white">
               Preferencias de cookies
             </button>

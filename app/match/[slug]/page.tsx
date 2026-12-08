@@ -1,6 +1,5 @@
 import { matchesData } from '@/app/data/matches';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import DatosPartidoDirectos from '@/app/components/DatosPartidoDirectos';
 import DerbyEditorialBrief from '@/app/components/DerbyEditorialBrief';
@@ -224,17 +223,8 @@ export default async function MatchAnalysisPage({ params }: { params: Promise<{ 
   ] : [];
 
   return (
-    <main className="reference-match">
-      <header className="ref-topbar">
-        <Link href="/" className="ref-brand">SPORTIVA<span>24</span></Link>
-        <small>INTELIGENCIA DEPORTIVA</small>
-        <nav aria-label="Navegación principal">
-          <Link href="/futbol">Fútbol</Link>
-          <Link href="/analisis">Análisis</Link>
-          <Link href="/centro-inteligencia-s24">Competencias</Link>
-          <Link href="/noticias">Noticias</Link>
-        </nav>
-      </header>
+    <main className="reference-match pt-16 md:pt-20">
+      <Navbar />
       <LiveMatchRefresh enabled={isLive} />
 
       <div className="ref-wrap">

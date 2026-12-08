@@ -9,6 +9,7 @@ export default function Navbar() {
   const navItems = [
     { label: 'Partidos', href: '/match' },
     { label: 'Análisis', href: '/analisis' },
+    { label: 'Competencias', href: '/centro-inteligencia-s24' },
     { label: 'Noticias', href: '/noticias' },
   ];
 

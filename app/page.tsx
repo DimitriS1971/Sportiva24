@@ -54,7 +54,7 @@ export default async function Home() {
 
           <FeaturedMatches featuredMatches={featuredMatches} activeMatches={activeMatches} finishedMatches={finishedMatches} />
 
-          <div className="mt-9 rounded-2xl border border-blue-900/50 bg-gradient-to-r from-gray-950 via-gray-900/80 to-gray-950 p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="mt-12 rounded-2xl border border-blue-900/50 bg-gradient-to-r from-gray-950 via-gray-900/80 to-gray-950 p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-blue-300/80">Espacio Publicitario Premium</p>
               <p className="text-sm md:text-base text-gray-300 mt-1">Zona reservada para sponsor oficial de jornada y promociones exclusivas.</p>

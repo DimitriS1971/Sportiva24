@@ -38,19 +38,6 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Right Side - Desktop */}
-          <div className="hidden md:flex items-center space-x-4">
-            <a
-              href="/premium"
-              className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors duration-200 font-light"
-            >
-              Premium
-            </a>
-            <button className="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300">
-              Login
-            </button>
-          </div>
-
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -74,17 +61,6 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
-            <div className="px-4 py-2 border-t border-gray-800/50 mt-2 pt-2 space-y-2">
-              <a
-                href="/premium"
-                className="block text-sm text-gray-300 hover:text-white transition-colors duration-200 font-light py-2"
-              >
-                Premium
-              </a>
-              <button className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300">
-                Login
-              </button>
-            </div>
           </div>
         )}
       </div>

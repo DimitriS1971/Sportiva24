@@ -43,6 +43,8 @@ export default async function Home() {
         </div>
       </section>
 
+      {featuredArticle ? <FeaturedNewsSection article={featuredArticle} /> : null}
+
       <section className="bg-black px-4 pt-10 pb-5 md:px-12 md:pt-14 md:pb-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8 flex flex-col items-center gap-4 text-center md:mb-10">
@@ -65,8 +67,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      {featuredArticle ? <FeaturedNewsSection article={featuredArticle} /> : null}
 
       <section className="bg-black px-4 md:px-12 pb-9">
         <div className="max-w-7xl mx-auto rounded-2xl border border-gray-800/70 bg-gradient-to-r from-gray-950 to-gray-900/80 p-5 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">

@@ -6,7 +6,7 @@ import Navbar from '@/app/components/Navbar';
 import { getIntelligenceCenterData } from '@/lib/intelligence-s24/intelligence-center';
 
 export const metadata: Metadata = {
-  title: 'Centro de Inteligencia Deportiva S24 | Sportiva24',
+  title: 'Centro de Inteligencia S24',
   description: 'Panel de inteligencia deportiva S24 orientado a ecosistema: clubes, competiciones, tendencias, rankings y alertas.',
 };
 

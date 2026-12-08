@@ -2,17 +2,20 @@ import Navbar from './components/Navbar';
 import HeroNew from './components/HeroNew';
 import StatCardNew from './components/StatCardNew';
 import FeaturedMatches from './components/FeaturedMatches';
+import FeaturedNewsSection from './components/FeaturedNewsSection';
 import HeroCropIcon from './components/HeroCropIcon';
 import AdSlot from './components/AdSlot';
 import Footer from './components/Footer';
 import { getPublishedAnalysisCount, getTodayFootballMatches } from './lib/realSportsData';
+import { getPublishedArticles } from './lib/publishedNews';
 
 export const revalidate = 30;
 
 export default async function Home() {
-  const [todayMatches, publishedAnalysisCount] = await Promise.all([
+  const [todayMatches, publishedAnalysisCount, publishedArticles] = await Promise.all([
     getTodayFootballMatches(200),
     getPublishedAnalysisCount(),
+    getPublishedArticles(),
   ]);
   const footballTodayCount = todayMatches.length;
   const activeStatuses = new Set(['EN VIVO', 'ENTRETIEMPO', 'PRÓRROGA', 'DESCANSO', 'PENALES']);
@@ -20,6 +23,7 @@ export default async function Home() {
   const activeMatches = todayMatches.filter((match) => activeStatuses.has(match.status));
   const featuredMatches = todayMatches.filter((match) => match.status === 'PROXIMO');
   const finishedMatches = todayMatches.filter((match) => finishedStatuses.has(match.status));
+  const featuredArticle = publishedArticles.find((article) => article.featured) ?? publishedArticles[0];
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-black text-white">
@@ -61,6 +65,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {featuredArticle ? <FeaturedNewsSection article={featuredArticle} /> : null}
 
       <section className="bg-black px-4 md:px-12 pb-9">
         <div className="max-w-7xl mx-auto rounded-2xl border border-gray-800/70 bg-gradient-to-r from-gray-950 to-gray-900/80 p-5 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">

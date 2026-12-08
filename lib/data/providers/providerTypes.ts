@@ -76,6 +76,7 @@ export interface ApiFootballStandingsEntry {
   points?: number;
   goalsDiff?: number;
   form?: string;
+  goals?: { for?: number; against?: number };
   all?: { played?: number; win?: number; draw?: number; lose?: number };
 }
 

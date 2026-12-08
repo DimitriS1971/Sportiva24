@@ -1,5 +1,5 @@
 import { apiFootballProvider } from '@/lib/data/providers/apiFootballProvider';
-import type { ApiFootballFixture, ApiFootballTeamStatistics } from '@/lib/data/providers/providerTypes';
+import type { ApiFootballFixture, ApiFootballStandingsEntry, ApiFootballTeamStatistics } from '@/lib/data/providers/providerTypes';
 
 export interface RealHeadToHeadMatch {
   date: string;
@@ -21,9 +21,17 @@ export interface RealRecentMatch {
 export interface RealTeamStanding {
   teamId: number;
   teamName: string;
+  teamLogo?: string;
   position: number;
   points?: number;
   played?: number;
+  won?: number;
+  drawn?: number;
+  lost?: number;
+  goalsFor?: number;
+  goalsAgainst?: number;
+  goalDifference?: number;
+  form?: string;
 }
 
 export interface RealLineup {
@@ -96,6 +104,7 @@ export interface RealMatchContext {
     away: RealRecentMatch[];
   };
   standings: RealTeamStanding[];
+  leagueStandings: RealTeamStanding[];
   lineups: RealLineup[];
   liveStatistics: RealLiveTeamStatistics[];
   seasonStatistics: RealTeamSeasonStatistics[];
@@ -112,6 +121,27 @@ function fixtureIdFromSlug(slug: string): number | null {
 
   const parsed = Number(slug.slice('af-match-'.length));
   return Number.isInteger(parsed) ? parsed : null;
+}
+
+export function mapLeagueStandings(entries: ApiFootballStandingsEntry[]): RealTeamStanding[] {
+  return entries
+    .filter((entry) => entry.team?.id !== undefined && Boolean(entry.team.name) && entry.rank !== undefined)
+    .map((entry) => ({
+      teamId: entry.team!.id!,
+      teamName: entry.team!.name!,
+      teamLogo: entry.team!.logo,
+      position: entry.rank!,
+      points: entry.points,
+      played: entry.all?.played,
+      won: entry.all?.win,
+      drawn: entry.all?.draw,
+      lost: entry.all?.lose,
+      goalsFor: entry.goals?.for,
+      goalsAgainst: entry.goals?.against,
+      goalDifference: entry.goalsDiff,
+      form: entry.form,
+    }))
+    .sort((left, right) => left.position - right.position);
 }
 
 const demoFixtureLookup: Record<string, { homeTeamId: number; awayTeamId: number; mode: 'last' | 'next' }> = {
@@ -319,15 +349,9 @@ export async function getRealMatchContext(slug: string, providerId: string): Pro
     ? `${fixture.fixture.venue.name}${fixture.fixture.venue.city ? `, ${fixture.fixture.venue.city}` : ''}`
     : undefined;
 
-  const toStanding = standings.filter((entry) => entry.team?.id && entry.team.name && entry.rank).map((entry) => ({
-    teamId: entry.team!.id!,
-    teamName: entry.team!.name!,
-    position: entry.rank!,
-    points: entry.points,
-    played: entry.all?.played,
-  }));
+  const leagueStandings = mapLeagueStandings(standings);
   const matchStandings = [...new Map(
-    toStanding
+    leagueStandings
       .filter((entry) => entry.teamId === homeTeamId || entry.teamId === awayTeamId)
       .map((entry) => [entry.teamId, entry] as const),
   ).values()].sort((left, right) => {
@@ -423,13 +447,14 @@ export async function getRealMatchContext(slug: string, providerId: string): Pro
     },
     recentForm,
     standings: matchStandings,
+    leagueStandings,
     lineups: realLineups,
     liveStatistics: realLiveStatistics,
     seasonStatistics,
     playerAvailability,
     summary: `${homeTeamName} vs ${awayTeamName} se juega el ${formatDate(fixture.fixture?.date)} en ${fixture.league?.name ?? 'la competicion informada'}. ${h2hSummary}`,
     unavailableData: [
-      ...(toStanding.length === 0 ? ['Clasificacion y puntos de la temporada'] : []),
+      ...(leagueStandings.length === 0 ? ['Clasificacion y puntos de la temporada'] : []),
       ...(recentForm.home.length === 0 || recentForm.away.length === 0 ? ['Forma reciente completa por equipo'] : []),
       ...(realLineups.length === 0 ? ['Alineaciones confirmadas del partido'] : []),
       ...(seasonStatistics.length !== 2 ? ['Estadisticas de temporada por equipo'] : []),

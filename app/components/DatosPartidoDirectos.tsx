@@ -152,31 +152,65 @@ export default function DatosPartidoDirectos({ match, providerId, realContext, p
         <p className="mt-4 text-sm text-slate-400">Calidad de datos: {prediction.dataQuality.score}/100.</p>
       </article>
 
-      {realContext && realContext.standings.length > 0 ? (
+      {realContext && realContext.leagueStandings.length > 0 ? (
         <article className="rounded-2xl border border-slate-700/60 bg-slate-950 p-5 shadow-xl shadow-black/20 md:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Competición</p>
-              <h2 className="mt-2 font-editorial text-2xl text-white">Posición en la tabla</h2>
+              <h2 className="mt-2 font-editorial text-2xl text-white">Tabla de posiciones</h2>
+              <p className="mt-1 text-sm text-slate-400">{realContext.fixture.competition}</p>
             </div>
             <ProviderLabel providerId={providerId} />
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {realContext.standings.map((standing) => (
-              <div key={standing.teamId} className="flex items-center justify-between rounded-xl border border-slate-800 bg-black/20 px-4 py-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <TeamShield
-                    team={standing.teamName}
-                    crest={normalizeTeamName(standing.teamName) === normalizeTeamName(match.homeTeam.name) ? match.homeTeam.badgeUrl : match.awayTeam.badgeUrl}
-                  />
-                  <div>
-                    <p className="font-semibold text-white">{standing.teamName}</p>
-                  <p className="mt-1 text-xs text-slate-400">{standing.played ?? '-'} partidos · {standing.points ?? '-'} puntos</p>
-                  </div>
-                </div>
-                <span className="text-2xl font-semibold text-cyan-200">{standing.position}º</span>
-              </div>
-            ))}
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-800">
+            <table
+              className="min-w-[720px] w-full text-sm"
+              aria-label={`Tabla de posiciones de ${realContext.fixture.competition}`}
+            >
+              <thead className="bg-black/40 text-xs uppercase tracking-wide text-slate-400">
+                <tr>
+                  <th scope="col" className="px-3 py-3 text-center">#</th>
+                  <th scope="col" className="px-3 py-3 text-left">Equipo</th>
+                  <th scope="col" className="px-3 py-3 text-center">PJ</th>
+                  <th scope="col" className="px-3 py-3 text-center">G</th>
+                  <th scope="col" className="px-3 py-3 text-center">E</th>
+                  <th scope="col" className="px-3 py-3 text-center">P</th>
+                  <th scope="col" className="px-3 py-3 text-center">GF</th>
+                  <th scope="col" className="px-3 py-3 text-center">GC</th>
+                  <th scope="col" className="px-3 py-3 text-center">DG</th>
+                  <th scope="col" className="px-3 py-3 text-center">Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {realContext.leagueStandings.map((standing) => {
+                  const isMatchTeam = [match.homeTeam.name, match.awayTeam.name]
+                    .some((teamName) => normalizeTeamName(teamName) === normalizeTeamName(standing.teamName));
+
+                  return (
+                    <tr
+                      key={standing.teamId}
+                      className={`border-t border-slate-800 ${isMatchTeam ? 'bg-sky-500/10' : 'bg-black/20'}`}
+                    >
+                      <td className="px-3 py-3 text-center font-semibold text-slate-300">{standing.position}</td>
+                      <th scope="row" className="px-3 py-3 text-left font-semibold text-white">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <TeamShield team={standing.teamName} crest={standing.teamLogo} />
+                          <span className="whitespace-nowrap">{standing.teamName}</span>
+                        </div>
+                      </th>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.played ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.won ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.drawn ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.lost ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.goalsFor ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.goalsAgainst ?? '-'}</td>
+                      <td className="px-3 py-3 text-center text-slate-300">{standing.goalDifference ?? '-'}</td>
+                      <td className="px-3 py-3 text-center font-bold text-cyan-200">{standing.points ?? '-'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </article>
       ) : null}

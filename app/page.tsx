@@ -43,7 +43,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bg-black px-4 md:px-12 py-10 md:py-14">
+      <section className="bg-black px-4 pt-10 pb-5 md:px-12 md:pt-14 md:pb-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8 flex flex-col items-center gap-4 text-center md:mb-10">
             <div>

@@ -3,7 +3,7 @@ import type { NewsArticle } from '@/app/data/news';
 
 export default function FeaturedNewsSection({ article }: { article: NewsArticle }) {
   return (
-    <section className="bg-black px-4 py-8 md:px-12 md:py-12" aria-labelledby="featured-news-heading">
+    <section className="bg-black px-4 pt-4 pb-8 md:px-12 md:pt-5 md:pb-12" aria-labelledby="featured-news-heading">
       <div className="mx-auto max-w-7xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>

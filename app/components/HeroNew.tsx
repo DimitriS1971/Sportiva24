@@ -85,15 +85,15 @@ export default function HeroNew() {
             </div>
           </div>
 
-          <div className="relative hidden h-[430px] items-center justify-center lg:flex lg:h-[470px]">
+          <div className="relative hidden h-[430px] items-center justify-center lg:flex lg:h-auto lg:min-h-[470px] lg:self-stretch">
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="absolute w-[99%] h-[95%] rounded-[24px] border border-blue-500/25 bg-gradient-to-br from-blue-500/8 via-transparent to-blue-700/18 backdrop-blur-sm" />
+              <div className="absolute w-[99%] h-[95%] rounded-[24px] border border-blue-500/25 bg-gradient-to-br from-blue-500/8 via-transparent to-blue-700/18 backdrop-blur-sm lg:h-full lg:origin-bottom lg:scale-y-[1.04]" />
               <div className="absolute w-96 h-96 bg-blue-500/24 rounded-full blur-3xl" />
             </div>
             <img
               src="/hero/hero-portada.png"
               alt="Inteligencia artificial aplicada al fútbol"
-              className="relative z-10 w-[99%] h-[95%] object-cover"
+              className="relative z-10 w-[99%] h-[95%] object-cover lg:h-full lg:origin-bottom lg:scale-y-[1.04]"
               style={{
                 maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
                 maskComposite: 'intersect',

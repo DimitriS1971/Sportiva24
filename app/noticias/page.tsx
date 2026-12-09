@@ -1,6 +1,7 @@
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import NewsCardPremium from "@/app/components/NewsCardPremium";
+import PageHeading from "@/app/components/PageHeading";
 import { getPublishedArticles } from "@/app/lib/publishedNews";
 import Link from "next/link";
 import AdSlot from "@/app/components/AdSlot";
@@ -24,22 +25,12 @@ export default async function Noticias() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="w-full bg-gradient-to-b from-blue-950/30 to-black/50 pt-16 md:pt-20 pb-6 md:pb-8 border-b border-blue-900/20">
-        <div className="max-w-6xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Noticias
-          </h1>
-          <p className="text-lg md:text-xl text-gray-300 font-light max-w-2xl">
-            La actualidad del fútbol analizada con contexto e inteligencia.
-          </p>
-          <Link href="/redaccion-sportiva24" className="mt-4 inline-flex text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200">
-            Conoce la Redacción Sportiva24 <span className="ml-2">→</span>
-          </Link>
-        </div>
+      <section className="w-full border-b border-blue-900/20 bg-gradient-to-b from-blue-950/30 to-black/50 pb-3 md:pb-4">
+        <PageHeading title="Noticias" />
       </section>
 
       {/* Main Content */}
-      <section className="w-full pt-3 md:pt-4 pb-8 md:pb-10">
+      <section className="w-full pt-0 md:pt-1 pb-8 md:pb-10">
         <div className="max-w-6xl mx-auto px-6 space-y-14">
           
           {/* Featured Article */}

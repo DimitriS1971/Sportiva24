@@ -1,6 +1,8 @@
 'use client';
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { DragEvent, FormEvent, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { MAX_ARTICLE_IMAGE_SIZE } from '@/app/lib/articleImageUpload';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 import { articleCategories, isArticleCategory } from '@/app/lib/articleCategories';
 
@@ -14,9 +16,14 @@ export default function AdminDashboard({ email }: { email: string }) {
   const [articles, setArticles] = useState<Article[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [message, setMessage] = useState('');
+  const [imageMessage, setImageMessage] = useState('');
+  const [imagePreview, setImagePreview] = useState('');
+  const [imageUploading, setImageUploading] = useState(false);
+  const [isDraggingImage, setIsDraggingImage] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const contentRef = useRef<HTMLTextAreaElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   async function load() {
     const response = await fetch('/api/admin/articles');
@@ -30,6 +37,7 @@ export default function AdminDashboard({ email }: { email: string }) {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (imageUploading) return;
     const response = await fetch('/api/admin/articles', {
       method: editingId ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -39,20 +47,81 @@ export default function AdminDashboard({ email }: { email: string }) {
     setMessage(response.ok ? (editingId ? 'Artículo actualizado.' : 'Artículo guardado.') : result.error);
     if (response.ok) {
       setForm(emptyForm);
+      setImagePreview('');
+      setImageMessage('');
       setEditingId(null);
       await load();
+    }
+  }
+
+  async function uploadImage(file: File) {
+    if (imageUploading) return;
+    setImageMessage('');
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setImageMessage('Adjunta una imagen PNG, JPG o WebP.');
+      return;
+    }
+    if (file.size > MAX_ARTICLE_IMAGE_SIZE) {
+      setImageMessage('La imagen no puede superar los 4 MB.');
+      return;
+    }
+
+    setImageUploading(true);
+    setImageMessage('Subiendo imagen...');
+    const uploadData = new FormData();
+    uploadData.set('file', file);
+
+    try {
+      const response = await fetch('/api/admin/articles/image', {
+        method: 'POST',
+        body: uploadData,
+      });
+      let result: { image?: string; error?: string };
+      try {
+        result = await response.json() as { image?: string; error?: string };
+      } catch {
+        throw new Error(`No se pudo subir la imagen (HTTP ${response.status}).`);
+      }
+      const imageUrl = result.image;
+      if (!response.ok || typeof imageUrl !== 'string') {
+        throw new Error(result.error ?? 'No se pudo subir la imagen.');
+      }
+
+      setForm((current) => ({ ...current, image: imageUrl }));
+      setImagePreview(imageUrl);
+      setImageMessage(`Imagen cargada: ${file.name}`);
+    } catch (error) {
+      setImageMessage(error instanceof Error ? error.message : 'Ocurrió un error al subir la imagen.');
+    } finally {
+      setImageUploading(false);
     }
   }
 
   function editArticle(article: Article) {
     setEditingId(article.id);
     setForm({ title: article.title, excerpt: article.excerpt, content: article.content, image: article.image, category: isArticleCategory(article.category) ? article.category : 'Fútbol', publish: Boolean(article.published_at) });
+    setImagePreview(article.image);
+    setImageMessage('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function cancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    setImagePreview('');
+    setImageMessage('');
+  }
+
+  function handleImageDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setIsDraggingImage(false);
+    if (event.dataTransfer.files.length > 1) {
+      setImageMessage('Adjunta una sola imagen por artículo.');
+      return;
+    }
+    const file = event.dataTransfer.files[0];
+    if (file) void uploadImage(file);
   }
 
   async function updateArticle(id: string, action: ArticleAction) {
@@ -141,7 +210,47 @@ export default function AdminDashboard({ email }: { email: string }) {
           <form onSubmit={save} className="rounded-2xl border border-slate-800 bg-black/30 p-5 md:p-7">
             <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-semibold">{editingId ? 'Editar artículo' : 'Nuevo artículo'}</h2>{editingId ? <button type="button" onClick={cancelEdit} className="text-sm text-slate-400 hover:text-white">Cancelar</button> : null}</div>
             <input required placeholder="Título" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} className="mt-5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3" />
-            <input placeholder="Imagen (URL opcional)" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3" />
+            <div
+              onDragOver={(event) => {
+                event.preventDefault();
+                setIsDraggingImage(true);
+              }}
+              onDragLeave={() => setIsDraggingImage(false)}
+              onDrop={handleImageDrop}
+              className={`mt-5 rounded-xl border border-dashed p-4 transition-colors ${isDraggingImage ? 'border-cyan-300 bg-cyan-400/10' : 'border-slate-600 bg-slate-950/70'}`}
+            >
+              <input
+                ref={imageInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  if (file) void uploadImage(file);
+                }}
+              />
+              <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+                {imagePreview ? (
+                  <Image src={imagePreview} alt="Vista previa de la imagen del artículo" width={144} height={96} unoptimized className="h-24 w-36 rounded-lg object-cover" />
+                ) : (
+                  <div aria-hidden="true" className="flex h-24 w-36 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-3xl text-cyan-300">+</div>
+                )}
+                <div className="flex-1">
+                  <p className="font-medium">{imageUploading ? 'Subiendo imagen...' : 'Arrastra una imagen aquí'}</p>
+                  <p className="mt-1 text-xs text-slate-400">PNG, JPG o WebP · Máximo 4 MB</p>
+                  {imageMessage ? <p className={`mt-2 text-sm ${imageMessage.startsWith('Imagen cargada') ? 'text-emerald-300' : imageMessage === 'Subiendo imagen...' ? 'text-cyan-300' : 'text-rose-300'}`}>{imageMessage}</p> : null}
+                </div>
+                <button
+                  type="button"
+                  disabled={imageUploading}
+                  onClick={() => imageInputRef.current?.click()}
+                  className="rounded-lg border border-cyan-500/60 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {imageUploading ? 'Subiendo...' : imagePreview ? 'Cambiar imagen' : 'Adjuntar imagen'}
+                </button>
+              </div>
+            </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
               <input required placeholder="Resumen" value={form.excerpt} onChange={(event) => setForm({ ...form, excerpt: event.target.value })} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3" />
               <select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-3">{articleCategories.map((category) => <option key={category}>{category}</option>)}</select>
@@ -153,7 +262,7 @@ export default function AdminDashboard({ email }: { email: string }) {
             <textarea ref={contentRef} required placeholder="Contenido" value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} rows={10} className="w-full rounded-b-lg border border-t-0 border-slate-700 bg-slate-950 px-3 py-3" />
             <label className="mt-4 flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={form.publish} onChange={(event) => setForm({ ...form, publish: event.target.checked })} /> Publicar inmediatamente</label>
             {message ? <p className="mt-4 text-sm text-cyan-300">{message}</p> : null}
-            <button className="mt-4 rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950">{editingId ? 'Guardar cambios' : 'Guardar artículo'}</button>
+            <button disabled={imageUploading} className="mt-4 rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50">{editingId ? 'Guardar cambios' : 'Guardar artículo'}</button>
           </form>
 
           <section className="rounded-2xl border border-slate-800 bg-black/30 p-5 md:p-7">

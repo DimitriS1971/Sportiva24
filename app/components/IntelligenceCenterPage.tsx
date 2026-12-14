@@ -210,7 +210,7 @@ export default function IntelligenceCenterPage({ content, hideRanking = false }:
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{content.matches.intro}</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white md:text-4xl">{content.matches.title}</h2>
             </div>
-            <Link href={content.matches.ctaHref} className="hidden text-sm font-semibold text-slate-300 transition-colors hover:text-sky-200 md:inline-flex">
+            <Link href={content.matches.ctaHref} className="stadium-control hidden items-center rounded-lg border border-blue-500/50 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:text-sky-100 md:inline-flex">
               {content.matches.ctaLabel}
             </Link>
           </div>
@@ -264,7 +264,7 @@ export default function IntelligenceCenterPage({ content, hideRanking = false }:
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{content.news.intro}</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white md:text-4xl">{content.news.title}</h2>
             </div>
-            <Link href={content.news.ctaHref} className="hidden text-sm font-semibold text-slate-300 transition-colors hover:text-sky-200 md:inline-flex">
+            <Link href={content.news.ctaHref} className="stadium-control hidden items-center rounded-lg border border-blue-500/50 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:text-sky-100 md:inline-flex">
               {content.news.ctaLabel}
             </Link>
           </div>

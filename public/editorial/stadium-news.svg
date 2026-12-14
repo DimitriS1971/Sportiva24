@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="night" x1="160" y1="0" x2="1310" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#193656"/>
+      <stop offset=".5" stop-color="#10263D"/>
+      <stop offset="1" stop-color="#071321"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(0 486 -820 0 810 285)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66AFFF" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#3D89E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="field" x1="800" y1="555" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B4A46"/>
+      <stop offset="1" stop-color="#0A2224"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#night)"/>
+  <rect width="1600" height="900" fill="url(#light)"/>
+  <path d="M-20 142 336 28h928l356 114v72L1260 106H340L-20 214v-72Z" fill="#13243A"/>
+  <path d="M0 223 335 101h930l335 122v378H0V223Z" fill="#10243A"/>
+  <path d="M0 265c280-81 515-118 800-118s520 37 800 118" stroke="#C1D9F3" stroke-opacity=".42" stroke-width="3"/>
+  <path d="M0 329c285-69 526-98 800-98s515 29 800 98" stroke="#8FB3D9" stroke-opacity=".38" stroke-width="3"/>
+  <path d="M0 395c300-50 535-71 800-71s500 21 800 71" stroke="#8FB3D9" stroke-opacity=".32" stroke-width="3"/>
+  <path d="M0 460c303-33 544-47 800-47s497 14 800 47" stroke="#8FB3D9" stroke-opacity=".27" stroke-width="3"/>
+  <path d="m174 181-128 297h350L202 180m1224 1 128 297h-350l194-299" fill="#7DB8FF" fill-opacity=".06"/>
+  <circle cx="174" cy="181" r="20" fill="#BEDCFF" fill-opacity=".22"/>
+  <circle cx="1426" cy="181" r="20" fill="#BEDCFF" fill-opacity=".22"/>
+  <g fill="#D6E8FF">
+    <circle cx="174" cy="181" r="6"/><circle cx="202" cy="173" r="4"/><circle cx="230" cy="166" r="3"/>
+    <circle cx="1426" cy="181" r="6"/><circle cx="1398" cy="173" r="4"/><circle cx="1370" cy="166" r="3"/>
+  </g>
+  <path d="M0 543h1600v357H0V543Z" fill="url(#field)"/>
+  <path d="M0 543h1600M800 543v357M552 543c-18 126-34 247-50 357m546-357c18 126 34 247 50 357" stroke="#C9E0D9" stroke-opacity=".2" stroke-width="2"/>
+  <ellipse cx="800" cy="718" rx="122" ry="76" stroke="#C9E0D9" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M0 0h1600v900H0z" fill="#020713" fill-opacity=".08"/>
+</svg>

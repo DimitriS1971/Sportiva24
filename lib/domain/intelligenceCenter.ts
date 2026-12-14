@@ -3,6 +3,24 @@ export type MatchStatus =
   | 'POSTERGADO' | 'CANCELADO' | 'SUSPENDIDO' | 'ABANDONADO' | 'ADJUDICADO'
   | 'DESPUÉS DE PRÓRROGA' | 'PENALES' | 'ENTRETIEMPO' | 'PRÓRROGA' | 'DESCANSO' | 'RETRASADO';
 
+const finishedMatchStatuses: ReadonlySet<string> = new Set([
+  'FINALIZADO',
+  'DESPUÉS DE PRÓRROGA',
+  'ADJUDICADO',
+]);
+
+export function isFinishedMatchStatus(status: string): boolean {
+  return finishedMatchStatuses.has(status);
+}
+
+export function filterFinishedMatches<T extends { status: string }>(matches: readonly T[]): T[] {
+  return matches.filter((match) => isFinishedMatchStatus(match.status));
+}
+
+export function filterUnfinishedMatches<T extends { status: string }>(matches: readonly T[]): T[] {
+  return matches.filter((match) => !isFinishedMatchStatus(match.status));
+}
+
 export type ConfidenceLevel = 'Alta' | 'Media' | 'Baja';
 
 export interface IntelligenceLeague {

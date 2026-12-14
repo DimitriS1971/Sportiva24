@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import Footer from '@/app/components/Footer';
+import DemoDataNotice from '@/app/components/DemoDataNotice';
 import MatchAnalysisEditorial from '@/app/components/MatchAnalysisEditorial';
 import Navbar from '@/app/components/Navbar';
 import { sportsDataService } from '@/lib/data';
@@ -51,6 +52,7 @@ export default async function MatchAnalysisEditorialPage({ params }: AnalysisPag
     <main className="min-h-screen bg-black text-white">
       <Navbar />
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-24 md:px-8 md:pt-28">
+        {result.providerId === 'mock-demo' ? <div className="mb-6"><DemoDataNotice /></div> : null}
         <MatchAnalysisEditorial informe={informe} context={realContext} prediction={prediction} />
       </div>
       <Footer />

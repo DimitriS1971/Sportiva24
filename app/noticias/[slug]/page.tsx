@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AdSlot from "@/app/components/AdSlot";
+import EditorialImage from "@/app/components/EditorialImage";
 import ArticleContent from '@/app/components/ArticleContent';
 import { newsData, type NewsArticle } from "@/app/data/news";
 import { isArticleCategory } from "@/app/lib/articleCategories";
@@ -71,8 +72,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </Link>
             <p className="mt-8 text-lg leading-relaxed text-slate-300">{article.excerpt}</p>
           </div>
-          <div className="overflow-hidden rounded-2xl bg-slate-900">
-            <img src={article.image} alt={article.title} className="aspect-[4/3] w-full object-cover" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-900">
+            <EditorialImage src={article.image} alt={article.title} category={article.category} variant="article" sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         </div>
         <ArticleContent content={article.content} />

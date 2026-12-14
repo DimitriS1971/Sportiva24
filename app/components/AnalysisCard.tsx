@@ -10,9 +10,8 @@ interface AnalysisCardProps {
 
 export default function AnalysisCard({ title, sport, teams, date, readTime }: AnalysisCardProps) {
   return (
-    <div className="group relative overflow-hidden rounded-xl bg-gradient-to-br from-gray-900 via-gray-800 to-black p-6 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl flex flex-col justify-between h-full">
-      {/* Glassmorphism effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/0 group-hover:from-blue-500/5 group-hover:to-blue-500/5 transition-all duration-300" />
+    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-950 to-black p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-300/30 hover:shadow-[0_16px_44px_rgba(27,91,174,0.14)]">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(43,132,255,0.08),transparent_58%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       
       <div className="relative z-10 space-y-4">
         {/* Sport Badge */}
@@ -37,8 +36,6 @@ export default function AnalysisCard({ title, sport, teams, date, readTime }: An
         </div>
       </div>
 
-      {/* Hover glow effect */}
-      <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-gradient-to-br from-blue-500 to-transparent opacity-0 group-hover:opacity-10 transition-opacity duration-300 blur-2xl" />
     </div>
   );
 }

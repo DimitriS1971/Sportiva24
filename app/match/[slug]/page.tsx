@@ -2,6 +2,7 @@ import { matchesData } from '@/app/data/matches';
 import Image from 'next/image';
 
 import DatosPartidoDirectos from '@/app/components/DatosPartidoDirectos';
+import DemoDataNotice from '@/app/components/DemoDataNotice';
 import DerbyEditorialBrief from '@/app/components/DerbyEditorialBrief';
 import Footer from '@/app/components/Footer';
 import LiveMatchRefresh from '@/app/components/LiveMatchRefresh';
@@ -228,6 +229,7 @@ export default async function MatchAnalysisPage({ params }: { params: Promise<{ 
       <LiveMatchRefresh enabled={isLive} />
 
       <div className="ref-wrap">
+        {providerId === 'mock-demo' ? <div className="mb-5"><DemoDataNotice /></div> : null}
         <header className="ref-hero">
           <div className="ref-hero-meta">
             <b>{cleanMatch.competition}</b>

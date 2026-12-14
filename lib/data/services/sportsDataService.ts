@@ -17,6 +17,7 @@ import { footballDataProvider } from '@/lib/data/providers/footballDataProvider'
 import { theSportsDbProvider } from '@/lib/data/providers/sportsDbProvider';
 import { dataStatsTracker } from '@/lib/data/stats/dataStats';
 import type { Analysis, Event, League, Match, News, Ranking, Sport } from '@/lib/data/types/domain';
+import { demoFootballMatches } from '@/lib/data/mock/demoFootballData';
 
 export interface MatchLookupResult {
   match: Match | null;
@@ -199,7 +200,7 @@ export class SportsDataService {
             enabled: providerPriority.some((p) => p.id === 'mock' && p.enabled),
             timeoutMs: providerPriority.find((p) => p.id === 'mock')?.timeoutMs,
             execute: async () => mockFeaturedMatchesBySport.football.slice(0, limit),
-            isValid: (data) => data.length > 0,
+            isValid: Array.isArray,
           },
         };
 
@@ -232,7 +233,7 @@ export class SportsDataService {
             enabled: providerPriority.some((p) => p.id === 'mock' && p.enabled),
             timeoutMs: providerPriority.find((p) => p.id === 'mock')?.timeoutMs,
             execute: async () => mockFeaturedMatchesBySport.basketball.slice(0, limit),
-            isValid: (data) => data.length > 0,
+            isValid: Array.isArray,
           },
         };
 
@@ -283,6 +284,15 @@ export class SportsDataService {
     const ttlSeconds = getProviderPriority('football', 'matchBySlug')[0]?.ttlSeconds ?? 300;
 
     return this.withCache(`match-meta:${slug}`, async () => {
+      const demoMatch = demoFootballMatches.find((match) => match.slug === slug);
+      if (demoMatch) {
+        return {
+          match: demoMatch,
+          providerId: 'mock-demo',
+          usedFallback: true,
+        };
+      }
+
       const providerPriority = getProviderPriority('football', 'matchBySlug');
 
       const providerExecutions: Record<string, ProviderExecution<Match | null>> = {

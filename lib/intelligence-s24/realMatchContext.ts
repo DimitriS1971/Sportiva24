@@ -1,4 +1,6 @@
 import { apiFootballProvider } from '@/lib/data/providers/apiFootballProvider';
+import { demoFootballMatches } from '@/lib/data/mock/demoFootballData';
+import { buildDemoMatchContext } from '@/lib/data/mock/demoMatchContext';
 import type { ApiFootballFixture, ApiFootballStandingsEntry, ApiFootballTeamStatistics } from '@/lib/data/providers/providerTypes';
 
 export interface RealHeadToHeadMatch {
@@ -84,7 +86,7 @@ export interface RealMarketConsensus {
 }
 
 export interface RealMatchContext {
-  source: 'api-football';
+  source: 'api-football' | 'mock-demo';
   fixture: {
     competition: string;
     country?: string;
@@ -271,6 +273,11 @@ function normalizeMarketConsensus(odds: Awaited<ReturnType<typeof apiFootballPro
 }
 
 export async function getRealMatchContext(slug: string, providerId: string): Promise<RealMatchContext | null> {
+  if (providerId === 'mock-demo') {
+    const demoMatch = demoFootballMatches.find((match) => match.slug === slug);
+    return demoMatch ? buildDemoMatchContext(demoMatch) : null;
+  }
+
   if (providerId !== 'api-football') {
     return null;
   }

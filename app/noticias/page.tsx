@@ -1,6 +1,7 @@
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import NewsCardPremium from "@/app/components/NewsCardPremium";
+import EditorialImage from "@/app/components/EditorialImage";
 import PageHeading from "@/app/components/PageHeading";
 import { getPublishedArticles } from "@/app/lib/publishedNews";
 import Link from "next/link";
@@ -39,12 +40,8 @@ export default async function Noticias() {
             <div className="lg:col-span-2">
               <Link href={`/noticias/${featuredArticle.slug}`}>
                 <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900 to-purple-900 h-72 md:h-80 cursor-pointer">
-                  <img
-                    src={featuredArticle.image}
-                    alt={featuredArticle.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-70" />
+                  <EditorialImage src={featuredArticle.image} alt={featuredArticle.title} category={featuredArticle.category} variant="listingFeature" className="transition-transform duration-300 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                   
                   {/* Featured badge */}
                   <div className="absolute top-6 left-6 bg-amber-500/80 backdrop-blur-sm px-4 py-2 rounded-full text-xs font-bold text-white uppercase tracking-wider">

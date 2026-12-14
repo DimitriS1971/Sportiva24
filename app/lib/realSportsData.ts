@@ -1,8 +1,13 @@
-import type { IntelligenceMatch } from '@/lib/domain/intelligenceCenter';
+import {
+  filterFinishedMatches,
+  filterUnfinishedMatches,
+  type IntelligenceMatch,
+} from '@/lib/domain/intelligenceCenter';
 import { footballAdapter } from '@/lib/data/adapters/footballAdapter';
 import { apiFootballProvider } from '@/lib/data/providers/apiFootballProvider';
 import { sportsDataService } from '@/lib/data';
 import { getTeamCrest } from './teamCrests';
+import { demoFootballMatches } from '@/lib/data/mock/demoFootballData';
 
 function toUiStatus(status: string): IntelligenceMatch['status'] {
   return status === 'PRÓXIMO' ? 'PROXIMO' : status as IntelligenceMatch['status'];
@@ -27,6 +32,10 @@ const topCompetitionMatchers = [
 ];
 
 function sourceFromSlug(slug: string): { sourceLabel: string; sourceTier: 'free' | 'paid' | 'mock' } {
+  if (slug.startsWith('demo-match-')) {
+    return { sourceLabel: 'DEMO · datos simulados', sourceTier: 'mock' };
+  }
+
   if (slug.startsWith('fd-match-')) {
     return { sourceLabel: 'football-data.org', sourceTier: 'free' };
   }
@@ -109,9 +118,7 @@ function applyQualityFilters(matches: IntelligenceMatch[], limit: number, onlyTo
 export async function getFeaturedFootballMatches(limit = 4): Promise<IntelligenceMatch[]> {
   const matches = await sportsDataService.getFeaturedMatches('football', limit * 4);
   return applyQualityFilters(
-    matches
-      .map(mapToIntelligenceMatch)
-      .filter((match) => match.status !== 'FINALIZADO'),
+    filterUnfinishedMatches(matches.map(mapToIntelligenceMatch)),
     limit,
     true,
   );
@@ -120,24 +127,25 @@ export async function getFeaturedFootballMatches(limit = 4): Promise<Intelligenc
 export async function getTodayFootballMatches(limit = 8): Promise<IntelligenceMatch[]> {
   const matches = await sportsDataService.getTodayMatches('football', limit);
   return applyQualityFilters(
-    matches.map(mapToIntelligenceMatch),
+    filterUnfinishedMatches(matches.map(mapToIntelligenceMatch)),
     limit,
   );
 }
 
-export async function getAnalysisFootballMatches(limit = 50): Promise<IntelligenceMatch[]> {
+export async function getMatchExplorerMatches(limit = 200): Promise<IntelligenceMatch[]> {
   const [todayMatches, upcomingMatches] = await Promise.all([
     getTodayFootballMatches(limit),
-    getUpcomingFootballMatches(limit, 2),
+    getUpcomingFootballMatches(limit),
   ]);
+  const uniqueMatches = Array.from(new Map(
+    [...todayMatches, ...upcomingMatches].map((match) => [match.slug, match]),
+  ).values());
 
-  return Array.from(new Map(
-    [...todayMatches, ...upcomingMatches]
-      .filter((match) => match.status === 'PROXIMO' && match.sourceTier !== 'mock')
-      .map((match) => [match.slug, match]),
-  ).values())
-    .sort((left, right) => (left.dateTimeUtc ?? '').localeCompare(right.dateTimeUtc ?? ''))
-    .slice(0, limit);
+  return filterUnfinishedMatches(uniqueMatches).slice(0, limit);
+}
+
+export async function getAnalysisFootballMatches(limit = 50): Promise<IntelligenceMatch[]> {
+  return filterFinishedMatches(demoFootballMatches.map(mapToIntelligenceMatch)).slice(0, limit);
 }
 
 export async function getUpcomingFootballMatches(limit = 50, daysAhead = 7): Promise<IntelligenceMatch[]> {
@@ -159,7 +167,7 @@ export async function getUpcomingFootballMatches(limit = 50, daysAhead = 7): Pro
 }
 
 export async function getTodayFootballMatchesCount(): Promise<number> {
-  return sportsDataService.getTodayMatchesCount('football');
+  return (await getTodayFootballMatches(200)).length;
 }
 
 export async function getPublishedAnalysisCount(): Promise<number> {

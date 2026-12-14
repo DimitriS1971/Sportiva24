@@ -69,7 +69,7 @@ export default function MatchCard({
                 className="object-contain p-2"
               />
             </div>
-            <p className="text-xs md:text-sm font-semibold text-white text-center line-clamp-2">{team1}</p>
+            <p className="text-base md:text-lg font-semibold text-white text-center line-clamp-2">{team1}</p>
           </div>
 
           {/* VS Center with Badges */}
@@ -96,7 +96,7 @@ export default function MatchCard({
                 className="object-contain p-2"
               />
             </div>
-            <p className="text-xs md:text-sm font-semibold text-white text-center line-clamp-2">{team2}</p>
+            <p className="text-base md:text-lg font-semibold text-white text-center line-clamp-2">{team2}</p>
           </div>
         </div>
 

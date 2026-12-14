@@ -73,6 +73,7 @@ export interface GlobalInsightItem {
 
 export interface IntelligenceCenterData {
   generatedAt: string;
+  demoMode: boolean;
   sourceCount: number;
   analyzedTeams: number;
   analyzedCompetitions: number;

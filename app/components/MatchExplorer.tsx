@@ -3,55 +3,22 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-import type { IntelligenceMatch } from '@/lib/domain/intelligenceCenter';
+import { filterUnfinishedMatches, type IntelligenceMatch } from '@/lib/domain/intelligenceCenter';
 import { sortMatchesByImportance } from '@/app/lib/footballMatchPriority';
+import {
+  filterMatches,
+  initialMatchFilters,
+  type MatchFilterState,
+} from '@/app/lib/matchFilters';
 import MatchCardNew from './MatchCardNew';
-
-const countryByCompetition: Array<{ country: string; pattern: RegExp }> = [
-  { country: 'Argentina', pattern: /argentina|primera division/i },
-  { country: 'Brasil', pattern: /brasileirao|brasil/i },
-  { country: 'España', pattern: /la ?liga|copa del rey|españa/i },
-  { country: 'Inglaterra', pattern: /premier league|fa cup|inglaterra/i },
-  { country: 'Italia', pattern: /serie a|italia/i },
-  { country: 'Alemania', pattern: /bundesliga|alemania/i },
-  { country: 'Francia', pattern: /ligue 1|francia/i },
-  { country: 'Portugal', pattern: /primeira liga|portugal/i },
-  { country: 'Estados Unidos', pattern: /mls|usa|united states/i },
-];
-
-function getMatchCountry(match: IntelligenceMatch): string {
-  if (match.country) {
-    return match.country;
-  }
-
-  const { competition } = match;
-  return countryByCompetition.find(({ pattern }) => pattern.test(competition))?.country ?? 'Internacional';
-}
-
-const matchStatusFilters = [
-  { value: 'all', label: 'Todos' },
-  { value: 'FINALIZADO', label: 'Finalizados' },
-  { value: 'EN VIVO', label: 'En juego' },
-  { value: 'PROXIMO', label: 'Próximos juegos' },
-  { value: 'ESPECIALES', label: 'Estados especiales' },
-] as const;
+import MatchSearchFilters from './MatchSearchFilters';
 
 const liveStatuses = new Set(['EN VIVO', 'ENTRETIEMPO', 'PRÓRROGA', 'DESCANSO', 'PENALES']);
 const upcomingStatuses = new Set(['PROXIMO', 'PRÓXIMO', 'POSTERGADO', 'RETRASADO']);
-const finishedStatuses = new Set(['FINALIZADO', 'DESPUÉS DE PRÓRROGA', 'ADJUDICADO']);
-const specialStatuses = new Set(['POSTERGADO', 'CANCELADO', 'SUSPENDIDO', 'ABANDONADO', 'ADJUDICADO', 'DESPUÉS DE PRÓRROGA', 'RETRASADO']);
 
-function matchesStatusFilter(match: IntelligenceMatch, filter: (typeof matchStatusFilters)[number]['value']): boolean {
-  if (filter === 'all') return true;
-  if (filter === 'ESPECIALES') return specialStatuses.has(match.status);
-  if (filter === 'EN VIVO') return liveStatuses.has(match.status);
-  return match.status === filter;
-}
-
-function statusGroup(status: string): 'live' | 'upcoming' | 'finished' | 'special' {
+function statusGroup(status: string): 'live' | 'upcoming' | 'special' {
   if (liveStatuses.has(status)) return 'live';
   if (upcomingStatuses.has(status)) return 'upcoming';
-  if (finishedStatuses.has(status)) return 'finished';
   return 'special';
 }
 
@@ -65,33 +32,14 @@ function sortUpcomingMatchesByKickoff(matches: IntelligenceMatch[]): Intelligenc
 
 export default function MatchExplorer({ matches }: { matches: IntelligenceMatch[] }) {
   const router = useRouter();
-  const [statusFilter, setStatusFilter] = useState<(typeof matchStatusFilters)[number]['value']>('all');
-  const [country, setCountry] = useState('Todos los países');
-  const [dateFilter, setDateFilter] = useState('Todas las fechas');
-  const [competition, setCompetition] = useState('Todas las competiciones');
-  const [teamQuery, setTeamQuery] = useState('');
-  const [finishedLimit, setFinishedLimit] = useState(30);
-  const countries = ['Todos los países', ...Array.from(new Set(matches.map(getMatchCountry))).sort()];
-  const dates = ['Todas las fechas', ...Array.from(new Set(matches.map((match) => match.dateTimeUtc?.slice(0, 10)).filter(Boolean))).sort()];
-  const competitions = ['Todas las competiciones', ...Array.from(new Set(matches.map((match) => match.competition))).sort()];
-  const normalizedTeamQuery = teamQuery.trim().toLowerCase();
-  const filteredMatches = matches
-    .filter((match) => matchesStatusFilter(match, statusFilter))
-    .filter((match) => country === 'Todos los países' || getMatchCountry(match) === country)
-    .filter((match) => dateFilter === 'Todas las fechas' || match.dateTimeUtc?.slice(0, 10) === dateFilter)
-    .filter((match) => competition === 'Todas las competiciones' || match.competition === competition)
-    .filter((match) => {
-      if (!normalizedTeamQuery) return true;
-      return [match.team1, match.team2].some((team) => team.toLowerCase().includes(normalizedTeamQuery));
-    });
+  const [filters, setFilters] = useState<MatchFilterState>(initialMatchFilters);
+  const availableMatches = filterUnfinishedMatches(matches);
+  const filteredMatches = filterMatches(availableMatches, filters);
   const visibleMatches = [
     ...sortMatchesByImportance(filteredMatches.filter((match) => statusGroup(match.status) === 'live')).slice(0, 20),
     ...sortUpcomingMatchesByKickoff(filteredMatches.filter((match) => statusGroup(match.status) === 'upcoming')).slice(0, 30),
-    ...sortMatchesByImportance(filteredMatches.filter((match) => statusGroup(match.status) === 'finished')).slice(0, finishedLimit),
     ...sortMatchesByImportance(filteredMatches.filter((match) => statusGroup(match.status) === 'special')),
   ];
-
-  const finishedMatchesCount = filteredMatches.filter((match) => statusGroup(match.status) === 'finished').length;
 
   useEffect(() => {
     const refreshInterval = window.setInterval(() => router.refresh(), 30_000);
@@ -100,66 +48,9 @@ export default function MatchExplorer({ matches }: { matches: IntelligenceMatch[
 
   return (
     <div className="mx-auto max-w-7xl">
-      <div className="mb-7 flex flex-col items-start gap-3 sm:flex-row sm:items-end">
-        <div className="w-full sm:w-64">
-          <label className="mb-2 block text-sm font-semibold text-gray-300" htmlFor="match-team-search">Equipo</label>
-          <input
-            id="match-team-search"
-            type="text"
-            value={teamQuery}
-            onChange={(event) => setTeamQuery(event.target.value)}
-            placeholder="Buscar equipo"
-            className="h-11 w-full rounded-lg border border-blue-500/50 bg-slate-950 px-3 text-sm font-medium text-white placeholder:text-slate-400 outline-none transition-colors focus:border-blue-400"
-          />
-        </div>
-        <div className="w-full sm:w-52">
-          <label className="mb-2 block text-sm font-semibold text-gray-300" htmlFor="match-status">Estado</label>
-          <select
-            id="match-status"
-            value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value as (typeof matchStatusFilters)[number]['value'])}
-            className="h-11 w-full rounded-lg border border-blue-500/50 bg-slate-950 px-3 text-sm font-semibold text-blue-200 outline-none transition-colors focus:border-blue-400"
-          >
-            {matchStatusFilters.map((filter) => <option key={filter.value} value={filter.value}>{filter.label}</option>)}
-          </select>
-        </div>
-        <div className="w-full sm:w-56">
-          <label className="mb-2 block text-sm font-semibold text-gray-300" htmlFor="match-country">País</label>
-          <select
-            id="match-country"
-            value={country}
-            onChange={(event) => setCountry(event.target.value)}
-            className="h-11 w-full rounded-lg border border-blue-500/50 bg-slate-950 px-3 text-sm font-semibold text-blue-200 outline-none transition-colors focus:border-blue-400"
-          >
-            {countries.map((option) => <option key={option} value={option}>{option}</option>)}
-          </select>
-        </div>
-        <div className="w-full sm:w-52">
-          <label className="mb-2 block text-sm font-semibold text-gray-300" htmlFor="match-date">Fecha</label>
-          <select
-            id="match-date"
-            value={dateFilter}
-            onChange={(event) => setDateFilter(event.target.value)}
-            className="h-11 w-full rounded-lg border border-blue-500/50 bg-slate-950 px-3 text-sm font-semibold text-blue-200 outline-none transition-colors focus:border-blue-400"
-          >
-            {dates.map((option) => <option key={option} value={option}>{option === 'Todas las fechas' ? option : new Date(`${option}T12:00:00`).toLocaleDateString('es-ES')}</option>)}
-          </select>
-        </div>
-        <div className="w-full sm:w-60">
-          <label className="mb-2 block text-sm font-semibold text-gray-300" htmlFor="match-competition">Competición</label>
-          <select
-            id="match-competition"
-            value={competition}
-            onChange={(event) => setCompetition(event.target.value)}
-            className="h-11 w-full rounded-lg border border-blue-500/50 bg-slate-950 px-3 text-sm font-semibold text-blue-200 outline-none transition-colors focus:border-blue-400"
-          >
-            {competitions.map((option) => <option key={option} value={option}>{option}</option>)}
-          </select>
-        </div>
-      </div>
+      <MatchSearchFilters matches={availableMatches} filters={filters} onChange={setFilters} showFinishedFilter={false} />
 
       {visibleMatches.length > 0 ? (
-        <>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibleMatches.map((match, index) => {
             const group = statusGroup(match.status);
@@ -168,7 +59,7 @@ export default function MatchExplorer({ matches }: { matches: IntelligenceMatch[
               ? 'En vivo'
               : group === 'upcoming'
                 ? 'Próximos partidos'
-                : group === 'finished' ? 'Partidos finalizados' : 'Estados especiales';
+                : 'Estados especiales';
 
             return (
               <div key={match.slug} className="contents">
@@ -202,22 +93,10 @@ export default function MatchExplorer({ matches }: { matches: IntelligenceMatch[
             );
           })}
         </div>
-        {finishedMatchesCount > finishedLimit && (statusFilter === 'all' || statusFilter === 'FINALIZADO') ? (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setFinishedLimit((current) => current + 30)}
-              className="rounded-xl border border-blue-500/50 bg-blue-500/10 px-5 py-3 text-sm font-semibold text-blue-200 transition-colors hover:border-blue-400 hover:bg-blue-500/20"
-            >
-              Cargar más finalizados ({finishedMatchesCount - finishedLimit} restantes)
-            </button>
-          </div>
-        ) : null}
-        </>
       ) : (
         <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 px-5 py-4 text-sm text-amber-200">
-          {teamQuery.trim()
-            ? `No hay partidos para “${teamQuery.trim()}” con los filtros actuales.`
+          {filters.teamQuery.trim()
+            ? `No hay partidos para “${filters.teamQuery.trim()}” con los filtros actuales.`
             : 'No hay partidos confiables para mostrar con este filtro.'}
         </div>
       )}

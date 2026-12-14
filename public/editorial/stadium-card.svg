@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="base" x1="108" y1="50" x2="1064" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132944"/>
+      <stop offset=".52" stop-color="#0A182A"/>
+      <stop offset="1" stop-color="#030811"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="0" cy="0" r="1" gradientTransform="matrix(0 428 -650 0 590 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F9BEE" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#4F9BEE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#base)"/>
+  <rect width="1200" height="800" fill="url(#beam)"/>
+  <path d="M0 160 204 44h792l204 116v98L980 156H220L0 258v-98Z" fill="#152A43"/>
+  <path d="M0 272 220 166h760l220 106v282H0V272Z" fill="#0C1B2E"/>
+  <path d="M0 312c220-76 410-112 600-112s380 36 600 112" stroke="#9BBDE1" stroke-opacity=".32" stroke-width="3"/>
+  <path d="M0 370c225-58 417-84 600-84s375 26 600 84" stroke="#7398C0" stroke-opacity=".26" stroke-width="3"/>
+  <path d="M0 430c230-41 420-59 600-59s370 18 600 59" stroke="#7398C0" stroke-opacity=".2" stroke-width="3"/>
+  <g fill="#D9EBFF">
+    <circle cx="104" cy="218" r="5"/><circle cx="129" cy="210" r="3"/>
+    <circle cx="1096" cy="218" r="5"/><circle cx="1071" cy="210" r="3"/>
+  </g>
+  <path d="m0 550 1200-54v304H0V550Z" fill="#0A2629"/>
+  <path d="M0 550 600 523l600 27M600 523v277M320 535l61 265m499-288-61 288" stroke="#B2D1D1" stroke-opacity=".19" stroke-width="2"/>
+  <ellipse cx="600" cy="665" rx="92" ry="55" stroke="#B2D1D1" stroke-opacity=".2" stroke-width="2"/>
+  <rect width="1200" height="800" fill="#020713" fill-opacity=".19"/>
+</svg>

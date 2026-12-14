@@ -19,6 +19,7 @@ function ProviderLabel({ providerId }: { providerId: string }) {
     'football-data': 'football-data.org',
     sportsdb: 'TheSportsDB',
     mock: 'Datos locales',
+    'mock-demo': 'Datos simulados',
   };
   const label = labels[providerId] ?? providerId;
 
@@ -99,7 +100,7 @@ export default function DatosPartidoDirectos({ match, providerId, realContext, p
               <div className="mt-3 grid gap-3 sm:grid-cols-2">{[{ team: match.homeTeam.name, matches: homeRecent.slice(0, 2) }, { team: match.awayTeam.name, matches: awayRecent.slice(0, 2) }].map((team) => <div key={team.team}><p className="text-sm font-semibold text-slate-200">{team.team}</p><div className="mt-2 space-y-1">{team.matches.map((recent) => <p key={`${recent.date}-${recent.opponent}`} className="text-xs leading-5 text-slate-400"><LocalizedMatchDateTime dateTimeUtc={recent.dateTimeUtc} fallback={recent.date} /> · {recent.result} {recent.score} vs {recent.opponent}</p>)}</div></div>)}</div>
             </div>
           </div>
-          <p className="mt-4 text-xs text-slate-500">Los promedios se calculan sobre la forma reciente disponible de API-Football, no solo sobre los dos partidos destacados.</p>
+          <p className="mt-4 text-xs text-slate-500">{providerId === 'mock-demo' ? 'Los promedios se calculan sobre una muestra histórica ficticia de cinco partidos por condición.' : 'Los promedios se calculan sobre la forma reciente disponible de API-Football, no solo sobre los dos partidos destacados.'}</p>
         </article>
       ) : null}
 
@@ -245,7 +246,7 @@ export default function DatosPartidoDirectos({ match, providerId, realContext, p
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Temporada actual</p>
-              <h2 className="mt-2 font-editorial text-2xl text-white">Rendimiento estadístico</h2>
+              <h2 className="mt-2 font-editorial text-2xl text-white">{realContext.source === 'mock-demo' ? 'Rendimiento estadístico simulado' : 'Rendimiento estadístico'}</h2>
             </div>
             <ProviderLabel providerId={providerId} />
           </div>

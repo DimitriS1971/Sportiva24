@@ -7,7 +7,7 @@ import { getPlayerIntelligenceHubData } from '@/lib/intelligence-s24/player-inte
 
 function isUsableProvider(providerId: string): boolean {
   const id = providerId.toLowerCase();
-  return id !== 'mock' && id !== 'legacy-local' && id !== 'none';
+  return id !== 'mock' && id !== 'mock-demo' && id !== 'legacy-local' && id !== 'none';
 }
 
 export async function getKnowledgeGraphData(options: BuildKnowledgeGraphOptions = {}): Promise<KnowledgeGraphData> {

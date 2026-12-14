@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="pitch" x1="120" y1="60" x2="1480" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A6653" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#0B342F" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="markings" x1="80" y1="0" x2="1520" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8E3D8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#8FC7C8" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect x="60" y="46" width="1480" height="908" rx="18" fill="url(#pitch)" stroke="url(#markings)" stroke-width="2"/>
+  <path d="M800 46v908" stroke="url(#markings)" stroke-width="2"/>
+  <circle cx="800" cy="500" r="132" stroke="url(#markings)" stroke-width="2"/>
+  <circle cx="800" cy="500" r="4" fill="#B8E3D8" fill-opacity=".28"/>
+  <path d="M60 252h184v496H60m1480-496h-184v496h184M60 356h78v288H60m1480-288h-78v288h78" stroke="url(#markings)" stroke-width="2"/>
+  <path d="M244 394c78 0 126 43 126 106s-48 106-126 106m1112-212c-78 0-126 43-126 106s48 106 126 106" stroke="url(#markings)" stroke-width="2"/>
+</svg>

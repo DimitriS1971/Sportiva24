@@ -2,9 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const navItems = [
     { label: 'Partidos', href: '/match' },
@@ -13,8 +15,10 @@ export default function Navbar() {
     { label: 'Noticias', href: '/noticias' },
   ];
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-gray-800/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-blue-200/10 bg-[#050b14]/90 shadow-[0_8px_32px_rgba(0,0,0,0.28)] backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-[4fr_auto_1fr] items-center h-16 md:h-20">
           {/* Logo */}
@@ -32,7 +36,12 @@ export default function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
-                className="px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:text-blue-200"
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                  isActive(item.href)
+                    ? 'border-blue-300/20 bg-blue-400/10 text-sky-100'
+                    : 'border-transparent text-white hover:border-blue-300/15 hover:bg-white/[0.03] hover:text-blue-200'
+                }`}
               >
                 {item.label}
               </a>
@@ -42,6 +51,10 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={isMobileMenuOpen ? 'mobile-navigation' : undefined}
             className="col-start-3 flex h-8 w-8 flex-col items-center justify-center justify-self-end space-y-1.5 lg:hidden"
           >
             <div className={`w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'transform rotate-45 translate-y-2' : ''}`} />
@@ -52,12 +65,17 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden pb-4 space-y-2 border-t border-gray-800/50">
+          <div id="mobile-navigation" className="space-y-2 border-t border-blue-200/10 pb-4 pt-3 lg:hidden">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="block px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:text-blue-200"
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`block rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                  isActive(item.href)
+                    ? 'bg-blue-400/10 text-sky-100'
+                    : 'text-white hover:bg-white/[0.03] hover:text-blue-200'
+                }`}
               >
                 {item.label}
               </a>

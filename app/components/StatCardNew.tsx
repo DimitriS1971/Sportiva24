@@ -40,13 +40,13 @@ export default function StatCardNew({ icon, value, title, detail, accent, href }
 
       <div className="absolute top-0 right-0 w-36 h-36 bg-blue-500/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-all duration-300" />
 
-      <div className="relative z-10 flex items-center gap-3.5 w-full">
+      <div className="relative z-10 flex w-fit max-w-full items-center gap-3.5">
         <div className={`flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-br ${style.shell} transition-all duration-300 backdrop-blur-sm border shrink-0`}>
           {icon}
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className={`${isNumericValue ? 'text-[2.45rem] truncate' : 'text-[1.4rem] whitespace-normal'} text-white font-bold leading-tight tracking-tight`}>
+        <div className="min-w-0 flex-1 flex flex-col justify-center text-left">
+          <div className={`${isNumericValue ? 'text-[2.45rem] leading-[0.95] truncate' : 'text-[1.4rem] leading-tight whitespace-normal'} text-white font-bold tracking-tight tabular-nums`}>
             {value}
           </div>
           <div className="text-sm text-gray-300 font-medium leading-tight mt-1 whitespace-normal">
@@ -67,7 +67,7 @@ export default function StatCardNew({ icon, value, title, detail, accent, href }
     return (
       <Link
         href={href}
-        className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/55 via-gray-950/75 to-black border border-gray-800/80 hover:border-blue-500/40 transition-all duration-300 backdrop-blur-md p-4 md:p-5 flex items-center h-[96px] md:h-[104px] shadow-lg hover:shadow-2xl hover:shadow-blue-500/10"
+        className="stat-image-card group relative overflow-hidden rounded-2xl bg-[#0d2f5c] border border-blue-400/35 hover:-translate-y-0.5 hover:border-blue-300/70 transition-all duration-300 p-4 md:p-5 flex items-center justify-center h-[96px] md:h-[104px] shadow-lg hover:shadow-xl hover:shadow-blue-500/20"
       >
         {cardContent}
       </Link>
@@ -75,7 +75,7 @@ export default function StatCardNew({ icon, value, title, detail, accent, href }
   }
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/55 via-gray-950/75 to-black border border-gray-800/80 hover:border-blue-500/40 transition-all duration-300 backdrop-blur-md p-4 md:p-5 flex items-center h-[96px] md:h-[104px] shadow-lg hover:shadow-2xl hover:shadow-blue-500/10">
+    <div className="stat-image-card group relative overflow-hidden rounded-2xl bg-[#0d2f5c] border border-blue-400/35 hover:-translate-y-0.5 hover:border-blue-300/70 transition-all duration-300 p-4 md:p-5 flex items-center justify-center h-[96px] md:h-[104px] shadow-lg hover:shadow-xl hover:shadow-blue-500/20">
       {cardContent}
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import IntelligenceCenterPage, { type IntelligenceCenterContent } from '@/app/components/IntelligenceCenterPage';
+import { filterUnfinishedMatches } from '@/lib/domain/intelligenceCenter';
 import { getTodayFootballMatches, getUpcomingFootballMatches } from '@/app/lib/realSportsData';
 import { sortMatchesByImportance } from '@/app/lib/footballMatchPriority';
 import { getPublishedArticles } from '@/app/lib/publishedNews';
@@ -22,8 +23,8 @@ const baseFutbolContent: IntelligenceCenterContent = {
     primaryCta: { label: 'Ver agenda', href: '/match' },
     secondaryCta: { label: 'Noticias', href: '/noticias' },
     image: {
-      src: '/hero/hero-portada.png',
-      alt: 'Visual premium de fútbol, inteligencia artificial y análisis de datos',
+      src: '/editorial/football-hub.svg',
+      alt: 'Estadio de fútbol nocturno con iluminación azul y césped',
       width: 1200,
       height: 920,
     },
@@ -147,9 +148,9 @@ export default async function FutbolPage() {
     getUpcomingFootballMatches(200),
     getPublishedArticles(),
   ]);
-  const allMatches = Array.from(new Map(
+  const allMatches = filterUnfinishedMatches(Array.from(new Map(
     [...todayMatches, ...upcomingMatches].map((match) => [match.slug, match]),
-  ).values());
+  ).values()));
 
   const globalLeagueOrder = [
     'UEFA Champions League',
@@ -163,7 +164,7 @@ export default async function FutbolPage() {
   ];
 
   const featuredMatches = sortMatchesByImportance(
-    allMatches.filter((match) => match.status !== 'FINALIZADO' && isFeaturedMatch(match)),
+    allMatches.filter(isFeaturedMatch),
   ).slice(0, 12);
 
   const uniqueLeagues = Array.from(new Set([

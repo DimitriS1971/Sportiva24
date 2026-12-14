@@ -502,15 +502,19 @@ export function buildIntelligenceCenterData(records: S24EvaluationRecord[]): Int
   const mayorConsistencia = toRanking([...teams].sort((a, b) => b.consistencyScore - a.consistencyScore).slice(0, 8), (item) => item.consistencyScore, 'Consistencia global');
 
   const globalInsights = buildGlobalInsights(sorted, teams, competitions);
-  const daySummary = `Se procesaron ${sorted.length} partidos en ${competitions.length} competiciones y ${teams.length} clubes con cobertura S24.`;
+  const demoMode = sorted.some((record) => record.provider.id === 'mock-demo');
+  const daySummary = demoMode
+    ? `Muestra histórica simulada: ${sorted.length} partidos ficticios en ${competitions.length} competiciones y ${teams.length} clubes.`
+    : `Se procesaron ${sorted.length} partidos en ${competitions.length} competiciones y ${teams.length} clubes con cobertura S24.`;
 
   return {
     generatedAt: new Date().toISOString(),
+    demoMode,
     sourceCount: sorted.length,
     analyzedTeams: teams.length,
     analyzedCompetitions: competitions.length,
     views: [
-      { key: 'panorama', label: 'Panorama General', description: 'Fotografia diaria del ecosistema deportivo bajo metodologia S24' },
+      { key: 'panorama', label: 'Panorama General', description: 'Resumen del ecosistema deportivo bajo metodologia S24' },
       { key: 'clubes', label: 'Clubes', description: 'Estado competitivo, evolucion y perfiles de riesgo por club' },
       { key: 'competiciones', label: 'Competiciones', description: 'Lectura comparada por liga con nivel competitivo y evolucion' },
       { key: 'tendencias', label: 'Tendencias', description: 'Patrones estructurales detectados automaticamente por S24' },

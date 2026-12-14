@@ -9,7 +9,7 @@ import { s24ValidationService } from '@/lib/intelligence-s24/validation';
 
 function isUsableProvider(providerId: string): boolean {
   const id = providerId.toLowerCase();
-  return id !== 'mock' && id !== 'legacy-local' && id !== 'none';
+  return id !== 'mock' && id !== 'mock-demo' && id !== 'legacy-local' && id !== 'none';
 }
 
 function inferSportFromHistory(records: ReturnType<typeof s24HistoryEngine.listEvaluations>): string {

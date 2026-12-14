@@ -4,15 +4,18 @@ import Link from 'next/link';
 
 export default function HeroNew() {
   return (
-    <section className="w-full bg-black relative overflow-hidden px-8 md:px-12 pt-24 pb-0 md:pt-24 md:pb-5">
+    <section className="w-full bg-black relative overflow-hidden px-8 md:px-12 pt-24 pb-0 md:pt-24 md:pb-5 lg:px-4 lg:pt-[120px] lg:pb-24 lg:[zoom:0.85]">
       <div className="absolute inset-0 opacity-75">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_26%,rgba(30,58,138,0.24),transparent_38%),radial-gradient(circle_at_80%_55%,rgba(37,99,235,0.2),transparent_42%),linear-gradient(to_bottom,rgba(2,6,23,0.9),rgba(2,6,23,1))]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(30,58,138,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(30,58,138,0.1)_1px,transparent_1px)] bg-[size:56px_56px] opacity-20" />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_1.38fr] gap-6 lg:gap-7 items-center">
-          <div className="min-w-0 space-y-6 md:space-y-6">
+      <div className="max-w-7xl lg:max-w-[1500px] mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_1.38fr] gap-6 lg:gap-7 items-center lg:items-stretch">
+          <div
+            className="stat-image-card -mx-8 min-w-0 space-y-6 px-8 md:space-y-6 sm:mx-0 sm:px-0 lg:flex lg:h-full lg:flex-col lg:justify-center lg:rounded-[24px] lg:border lg:border-blue-300/25 lg:bg-slate-950/45 lg:p-7 lg:backdrop-blur-sm lg:origin-top lg:scale-y-[1.08]"
+            style={{ backgroundImage: 'linear-gradient(110deg, rgba(2, 8, 23, 0.82), rgba(8, 30, 58, 0.72)), url("/hero/hero-analitica-estadio.png")' }}
+          >
             <h1 className="text-[2.3rem] sm:text-[3.7rem] md:text-[4.3rem] font-bold text-white leading-[0.98] md:leading-[0.98] tracking-tight max-w-[640px]">
               <span className="block md:hidden">
                 <span className="block whitespace-nowrap">La plataforma líder</span>
@@ -27,22 +30,22 @@ export default function HeroNew() {
               </span>
             </h1>
 
-            <div className="relative h-[280px] flex items-center justify-center lg:hidden">
+            <div className="relative -mx-4 h-[280px] flex items-center justify-center lg:hidden">
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="absolute w-[99%] h-[95%] rounded-[24px] border border-blue-500/25 bg-gradient-to-br from-blue-500/8 via-transparent to-blue-700/18 backdrop-blur-sm" />
+                <div className="absolute h-[95%] w-full rounded-[24px] border border-blue-300/20 bg-gradient-to-br from-blue-500/10 via-transparent to-blue-700/20" />
                 <div className="absolute w-72 h-72 bg-blue-500/24 rounded-full blur-3xl" />
               </div>
-              <img
-                src="/hero/hero-portada.png"
-                alt="Inteligencia artificial aplicada al fútbol"
-                className="relative z-10 w-[99%] h-[95%] object-cover"
-                style={{
-                  maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
-                  maskComposite: 'intersect',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
-                  WebkitMaskComposite: 'source-in',
-                }}
-              />
+              <Link href="/centro-inteligencia-s24" aria-label="Ir al Centro de Inteligencia S24" className="relative z-10 block h-[95%] w-full">
+                <img
+                  src="/hero/hero-portada.png"
+                  alt="Balón y camisetas de fútbol en un entorno de estadio"
+                  className="h-full w-full rounded-[24px] object-cover"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+                  }}
+                />
+              </Link>
             </div>
 
             <p className="text-lg md:text-lg text-gray-300 leading-relaxed max-w-lg">
@@ -85,22 +88,24 @@ export default function HeroNew() {
             </div>
           </div>
 
-          <div className="relative hidden h-[430px] items-center justify-center lg:flex lg:h-auto lg:min-h-[470px] lg:self-stretch">
+          <div className="relative hidden h-[430px] items-center justify-center lg:flex lg:h-auto lg:min-h-[530px] lg:self-stretch">
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="absolute w-[99%] h-[95%] rounded-[24px] border border-blue-500/25 bg-gradient-to-br from-blue-500/8 via-transparent to-blue-700/18 backdrop-blur-sm lg:h-full lg:origin-bottom lg:scale-y-[1.04]" />
+              <div className="absolute w-[99%] h-[95%] rounded-[24px] border border-blue-300/20 bg-gradient-to-br from-blue-500/10 via-transparent to-blue-700/20 lg:h-full lg:origin-top lg:scale-y-[1.08]" />
               <div className="absolute w-96 h-96 bg-blue-500/24 rounded-full blur-3xl" />
             </div>
-            <img
-              src="/hero/hero-portada.png"
-              alt="Inteligencia artificial aplicada al fútbol"
-              className="relative z-10 w-[99%] h-[95%] object-cover lg:h-full lg:origin-bottom lg:scale-y-[1.04]"
-              style={{
-                maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
-                maskComposite: 'intersect',
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
-                WebkitMaskComposite: 'source-in',
-              }}
-            />
+            <Link href="/centro-inteligencia-s24" aria-label="Ir al Centro de Inteligencia S24" className="relative z-10 block h-[95%] w-[99%] lg:h-full lg:origin-top lg:scale-y-[1.08]">
+              <img
+                src="/hero/hero-portada.png"
+                alt="Balón y camisetas de fútbol en un entorno de estadio"
+                className="h-full w-full rounded-[24px] object-cover"
+                style={{
+                  maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+                  maskComposite: 'intersect',
+                  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+                  WebkitMaskComposite: 'source-in',
+                }}
+              />
+            </Link>
           </div>
         </div>
       </div>

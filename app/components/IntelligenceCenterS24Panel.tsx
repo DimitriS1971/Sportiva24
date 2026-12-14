@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 
+import DemoDataNotice from '@/app/components/DemoDataNotice';
 import PageHeading from '@/app/components/PageHeading';
 import type {
   CenterViewDefinition,
@@ -139,7 +140,7 @@ export default function IntelligenceCenterS24Panel({ data }: IntelligenceCenterS
     <div className="pb-14">
       <PageHeading title="Centro de Inteligencia S24" />
       <div className="mx-auto mt-8 max-w-7xl space-y-8 px-4 md:px-12">
-        <section className="rounded-3xl border border-slate-700/45 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.16),transparent_45%),linear-gradient(160deg,rgba(15,23,42,0.95),rgba(2,6,23,0.98))] p-6 text-center md:p-8">
+        <section className="stat-image-card rounded-3xl border border-slate-700/45 p-6 text-center md:p-8">
         <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
           <Pill>Centro de Inteligencia S24</Pill>
           <Pill>{data.sourceCount} partidos procesados</Pill>
@@ -151,6 +152,8 @@ export default function IntelligenceCenterS24Panel({ data }: IntelligenceCenterS
         </p>
         <p className="mt-2 text-xs text-slate-400">Actualizado: {new Date(data.generatedAt).toLocaleString('es-ES')}</p>
       </section>
+
+      {data.demoMode ? <DemoDataNotice /> : null}
 
       <section className="space-y-4 rounded-2xl border border-slate-700/60 bg-slate-950/50 p-4 text-center md:p-5">
         <div className="flex flex-wrap justify-center gap-2">

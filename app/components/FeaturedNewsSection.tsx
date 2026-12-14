@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { NewsArticle } from '@/app/data/news';
+import EditorialImage from './EditorialImage';
 
 export default function FeaturedNewsSection({ article }: { article: NewsArticle }) {
   return (
@@ -7,28 +8,23 @@ export default function FeaturedNewsSection({ article }: { article: NewsArticle 
       <div className="mx-auto max-w-7xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sky-300">Actualidad</p>
-            <h2 id="featured-news-heading" className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
-              Noticia principal
+            <h2 id="featured-news-heading" className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+              Noticias
             </h2>
           </div>
-          <Link href="/noticias" className="text-sm font-semibold text-sky-300 transition-colors hover:text-sky-200">
+          <Link href="/noticias" className="stadium-control inline-flex items-center gap-2 rounded-lg border border-blue-500/50 px-4 py-2 text-sm font-semibold text-sky-300 transition-colors hover:text-sky-100">
             Ver todas las noticias <span aria-hidden="true">→</span>
           </Link>
         </div>
 
         <Link
           href={`/noticias/${article.slug}`}
-          className="group grid overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-950 to-slate-900/80 transition-colors hover:border-sky-500/40 md:grid-cols-[1.1fr_0.9fr]"
+          className="group grid overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950 to-slate-900 transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/30 hover:shadow-[0_20px_56px_rgba(27,91,174,0.16)] md:grid-cols-[1.1fr_0.9fr]"
         >
           <div className="relative min-h-[230px] overflow-hidden bg-gradient-to-br from-blue-950 to-purple-950 md:min-h-[340px]">
-            <img
-              src={article.image || '/hero/hero-portada.png'}
-              alt={article.title}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-            <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <EditorialImage src={article.image} alt={article.title} category={article.category} variant="homeFeature" className="transition-transform duration-500 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+            <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-[#07101d]/90 px-3 py-1 text-xs font-semibold text-white">
               {article.category}
             </span>
           </div>

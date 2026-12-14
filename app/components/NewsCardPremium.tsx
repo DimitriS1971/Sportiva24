@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NewsArticle } from "@/app/data/news";
+import EditorialImage from "./EditorialImage";
 
 interface NewsCardPremiumProps {
   article: NewsArticle;
@@ -8,18 +9,14 @@ interface NewsCardPremiumProps {
 export default function NewsCardPremium({ article }: NewsCardPremiumProps) {
   return (
     <Link href={`/noticias/${article.slug}`}>
-      <div className="group h-full bg-gradient-to-br from-blue-900/10 to-purple-900/10 border border-blue-800/20 rounded-xl overflow-hidden hover:border-blue-600/40 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer">
+      <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-gray-900 via-gray-950 to-black transition duration-300 hover:-translate-y-1 hover:border-blue-300/30 hover:shadow-[0_18px_48px_rgba(27,91,174,0.16)]">
         {/* Image Container */}
         <div className="relative overflow-hidden h-48 bg-gradient-to-br from-blue-900 to-purple-900">
-          <img
-            src={article.image}
-            alt={article.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+          <EditorialImage src={article.image} alt={article.title} category={article.category} variant="card" className="transition-transform duration-300 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
           
           {/* Category badge */}
-          <div className="absolute top-4 left-4 bg-blue-600/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-white">
+          <div className="absolute top-4 left-4 rounded-full border border-white/15 bg-[#07101d]/90 px-3 py-1 text-xs font-semibold text-white">
             {article.category}
           </div>
         </div>

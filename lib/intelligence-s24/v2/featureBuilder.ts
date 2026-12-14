@@ -68,7 +68,7 @@ export function buildMatchPredictionFeatures(match: Match, context: RealMatchCon
       homeAwayForm: homeMatches.some((item) => item.venue === 'home') && awayMatches.some((item) => item.venue === 'away'),
       headToHead: Boolean(context?.headToHead.matches.length),
       lineups: Boolean(context?.lineups.length),
-      injuries: false,
+      injuries: context?.source === 'mock-demo' || Boolean(context?.playerAvailability.some(({ unavailablePlayers }) => unavailablePlayers.length > 0)),
       odds: Boolean(context?.marketConsensus),
     },
     marketConsensus: context?.marketConsensus,

@@ -39,6 +39,7 @@ function headToHeadReading(homeTeam: string, awayTeam: string, homeWins: number,
 }
 
 export default function MatchAnalysisEditorial({ informe, context, prediction }: MatchAnalysisEditorialProps) {
+  const isDemo = informe.pasaporte.proveedorDatos === 'mock-demo';
   const homeTeam = informe.match.homeTeam;
   const awayTeam = informe.match.awayTeam;
   const probabilities = prediction.probabilities;
@@ -89,7 +90,7 @@ export default function MatchAnalysisEditorial({ informe, context, prediction }:
       <section className="overflow-hidden rounded-3xl border border-cyan-400/25 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.2),transparent_38%),linear-gradient(145deg,rgba(8,47,73,0.9),rgba(2,6,23,0.98))] p-5 text-center md:p-8">
         <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-cyan-200">
           <span className="rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1">Análisis S24</span>
-          <span className="rounded-full border border-slate-600/60 bg-slate-900/60 px-3 py-1">Previa editorial</span>
+          <span className="rounded-full border border-slate-600/60 bg-slate-900/60 px-3 py-1">{isDemo ? 'Lectura histórica simulada' : 'Previa editorial'}</span>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-xl border border-slate-700/60 bg-black/25 p-3"><p className="text-[10px] uppercase tracking-[0.13em] text-slate-500">Fecha y hora</p><p className="mt-1 text-sm font-semibold text-white">{context?.fixture.scheduledAt ? <LocalizedMatchDateTime dateTimeUtc={context.fixture.scheduledAt} fallback={informe.match.time} /> : informe.match.time}</p></div>
@@ -103,7 +104,7 @@ export default function MatchAnalysisEditorial({ informe, context, prediction }:
               {context.lineups.map((lineup) => (
                 <div key={lineup.teamName} className="rounded-xl border border-slate-700/60 bg-slate-950/60 p-4">
                   <div className="flex items-center justify-center gap-3"><p className="font-semibold text-white">{lineup.teamName}</p>{lineup.formation ? <span className="text-xs text-cyan-200">{lineup.formation}</span> : null}</div>
-                  <p className="mt-2 text-[10px] uppercase tracking-[0.13em] text-slate-500">Titulares confirmados</p>
+                  <p className="mt-2 text-[10px] uppercase tracking-[0.13em] text-slate-500">{isDemo ? 'Alineación ficticia de muestra' : 'Titulares confirmados'}</p>
                   <p className="mt-1 text-sm leading-6 text-slate-200">{lineup.starters.join(' · ') || 'No informados'}</p>
                   {lineup.substitutes.length > 0 ? <><p className="mt-3 text-[10px] uppercase tracking-[0.13em] text-slate-500">Suplentes</p><p className="mt-1 text-sm leading-6 text-slate-300">{lineup.substitutes.join(' · ')}</p></> : null}
                 </div>
